@@ -1,6 +1,6 @@
-type BMIClass = "Underweight" | "Normal range" | "Overweight" | "Obese";
+type BMIResult = "Underweight" | "Normal range" | "Overweight" | "Obese";
 
-const calculateBmi = (height: number, weight: number): BMIClass => {
+const calculateBmi = (height: number, weight: number): BMIResult => {
   const heightM = height / 100;
   const bmi = weight / (heightM * heightM);
 
