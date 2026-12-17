@@ -28,7 +28,10 @@ const parseArguments = (args: string[]): ExerciseValues => {
   return { target, dailyHours };
 };
 
-const calculateExercises = (dailyHours: number[], target: number): IResult => {
+export const calculateExercises = (
+  dailyHours: number[],
+  target: number,
+): IResult => {
   const trainingDays = dailyHours.filter((hours) => hours !== 0);
   const average =
     dailyHours.length === 0
