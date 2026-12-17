@@ -12,7 +12,7 @@ app.get("/bmi", (req, res) => {
   const { height, weight } = req.query;
 
   if (!height || isNotNumber(height) || !weight || isNotNumber(weight)) {
-    return res.status(401).json({ error: "malformatted parameters" });
+    return res.status(400).json({ error: "malformatted parameters" });
   }
 
   const bmi = calculateBmi(Number(height), Number(weight));
