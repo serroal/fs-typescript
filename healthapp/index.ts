@@ -20,7 +20,7 @@ app.get("/bmi", (req, res) => {
 
   const bmi = calculateBmi(Number(height), Number(weight));
 
-  return res.json({ weight, height, bmi });
+  return res.json({ weight: Number(weight), height: Number(height), bmi });
 });
 
 app.post("/exercises", (req, res) => {
@@ -40,7 +40,7 @@ app.post("/exercises", (req, res) => {
   return res.json(result);
 });
 
-const PORT = 3003;
+const PORT = 3000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
