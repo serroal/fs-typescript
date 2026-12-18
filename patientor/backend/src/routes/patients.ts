@@ -7,4 +7,17 @@ router.get("/", (_req, res) => {
   res.send(patientService.getPatients());
 });
 
+router.post("/", (req, res) => {
+  /* eslint-disable @typescript-eslint/no-unsafe-assignment */
+  const { name, ssn, dateOfBirth, gender, occupation } = req.body;
+  const addedEntry = patientService.addPatient({
+    name,
+    ssn,
+    dateOfBirth,
+    gender,
+    occupation,
+  });
+  res.json(addedEntry);
+});
+
 export default router;
