@@ -1,19 +1,16 @@
+import type { CoursePart } from "../types";
+import Part from "./Part";
+
 interface ContentProps {
-  courseParts: { name: string; exerciseCount: number }[];
+  courseParts: CoursePart[];
 }
 
 const Content = ({ courseParts }: ContentProps) => {
   return (
     <div>
-      <p>
-        {courseParts[0].name} {courseParts[0].exerciseCount}
-      </p>
-      <p>
-        {courseParts[1].name} {courseParts[1].exerciseCount}
-      </p>
-      <p>
-        {courseParts[2].name} {courseParts[2].exerciseCount}
-      </p>
+      {courseParts.map((coursePart) => (
+        <Part coursePart={coursePart} />
+      ))}
     </div>
   );
 };
