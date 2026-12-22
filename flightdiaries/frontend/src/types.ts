@@ -1,11 +1,11 @@
-type Weather = "Sunny" | "Rainy" | "Cloudy" | "Stormy" | "Windy";
+export type Weather = "Sunny" | "Rainy" | "Cloudy" | "Stormy" | "Windy";
 
-type Visibility = "Great" | "Good" | "Ok" | "Poor";
+export type Visibility = "Great" | "Good" | "Ok" | "Poor";
 
 export interface DiaryEntry {
   id: string;
-  weather: Weather;
-  visibility: Visibility;
+  weather: string;
+  visibility: string;
   date: string;
   comment?: string;
 }
