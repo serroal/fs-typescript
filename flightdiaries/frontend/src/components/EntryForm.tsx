@@ -1,23 +1,32 @@
 import { useState } from "react";
-import type { NewDiaryEntry } from "../types";
+import type { NewDiaryEntry, Visibility, Weather } from "../types";
 
 interface EntryFormProps {
   createEntry: (newEntry: NewDiaryEntry) => void;
   error: string | null;
 }
 
+const visibilityOptions: Visibility[] = ["great", "good", "ok", "poor"];
+const weatherOptions: Weather[] = [
+  "sunny",
+  "rainy",
+  "cloudy",
+  "stormy",
+  "windy",
+];
+
 const EntryForm = ({ createEntry, error }: EntryFormProps) => {
   const [date, setDate] = useState("");
-  const [visibility, setVisibility] = useState("");
-  const [weather, setWeather] = useState("");
+  const [visibility, setVisibility] = useState<Visibility>("great");
+  const [weather, setWeather] = useState<Weather>("sunny");
   const [comment, setComment] = useState("");
 
   const handleSubmit = (event: React.SyntheticEvent) => {
     event.preventDefault();
     createEntry({ date, visibility, weather, comment });
     setDate("");
-    setVisibility("");
-    setWeather("");
+    setVisibility("great");
+    setWeather("sunny");
     setComment("");
   };
 
@@ -31,6 +40,7 @@ const EntryForm = ({ createEntry, error }: EntryFormProps) => {
             {" "}
             date
             <input
+              type="date"
               name="date"
               value={date}
               onChange={({ target }) => setDate(target.value)}
@@ -38,26 +48,34 @@ const EntryForm = ({ createEntry, error }: EntryFormProps) => {
           </label>
         </div>
         <div>
-          <label>
-            {" "}
-            visibility
-            <input
-              name="visibility"
-              value={visibility}
-              onChange={({ target }) => setVisibility(target.value)}
-            />
-          </label>
+          <span style={{ marginRight: 10 }}>visibility</span>
+          {visibilityOptions.map((option) => (
+            <label key={option}>
+              {option}
+              <input
+                type="radio"
+                name="visibility"
+                value={option}
+                checked={visibility === option}
+                onChange={() => setVisibility(option)}
+              />
+            </label>
+          ))}
         </div>
         <div>
-          <label>
-            {" "}
-            weather
-            <input
-              name="weather"
-              value={weather}
-              onChange={({ target }) => setWeather(target.value)}
-            />
-          </label>
+          <span style={{ marginRight: 10 }}>weather</span>
+          {weatherOptions.map((option) => (
+            <label key={option}>
+              {option}
+              <input
+                type="radio"
+                name="weather"
+                value={option}
+                checked={weather === option}
+                onChange={() => setWeather(option)}
+              />
+            </label>
+          ))}
         </div>
         <div>
           <label>
