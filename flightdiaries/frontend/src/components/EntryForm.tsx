@@ -3,9 +3,10 @@ import type { NewDiaryEntry } from "../types";
 
 interface EntryFormProps {
   createEntry: (newEntry: NewDiaryEntry) => void;
+  error: string | null;
 }
 
-const EntryForm = ({ createEntry }: EntryFormProps) => {
+const EntryForm = ({ createEntry, error }: EntryFormProps) => {
   const [date, setDate] = useState("");
   const [visibility, setVisibility] = useState("");
   const [weather, setWeather] = useState("");
@@ -23,6 +24,7 @@ const EntryForm = ({ createEntry }: EntryFormProps) => {
   return (
     <div>
       <h3>Add new entry</h3>
+      {error && <div style={{ color: "red", marginBottom: 10 }}>{error}</div>}
       <form onSubmit={handleSubmit}>
         <div>
           <label>
